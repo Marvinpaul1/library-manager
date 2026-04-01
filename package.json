@@ -1,0 +1,24 @@
+{
+  "name": "library manager",
+  "version": "1.0.0",
+  "description": "Learning Node express and MongoDB",
+  "main": "app.js",
+  "scripts": {
+    "start": "nodemon server.js",
+    "start:prod": "cross-env NODE_ENV=production nodemon server.js"
+  },
+  "keywords": [],
+  "author": "Marvin Paul",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "cross-env": "^10.1.0",
+    "dotenv": "^17.3.1",
+    "express": "^5.2.1",
+    "mongoose": "^9.3.3",
+    "morgan": "^1.10.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14"
+  }
+}
