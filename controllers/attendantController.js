@@ -1,5 +1,23 @@
 const Attendant = require("../models/attendant");
 
+exports.getAllAttendant = async (req, res) => {
+  try {
+    const attendants = await Attendant.find(req.body);
+
+    res.status(200).json({
+      status: "successful",
+      data: {
+        attendants,
+      },
+    });
+  } catch (err) {
+    res.status(400).json({
+      status: "fail",
+      message: err.message,
+    });
+  }
+};
+
 exports.getAttendant = async (req, res) => {
   try {
     const attendant = await Attendant.findById(req.params.id);

@@ -1,5 +1,4 @@
 const Author = require("../models/authorModel");
-const author = require("../models/authorModel");
 
 exports.getAuthor = async (req, res) => {
   try {

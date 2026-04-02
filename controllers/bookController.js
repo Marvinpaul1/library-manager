@@ -1,4 +1,4 @@
-const Book = require("..models/bookModel");
+const Book = require("../models/bookModel");
 
 exports.borrowBook = async (req, res) => {
   try {
@@ -64,6 +64,57 @@ exports.returnBook = async (req, res) => {
     res.status(500).json({
       status: "fail",
       message: "err.message",
+    });
+  }
+};
+
+exports.getAllBooks = async (req, res) => {
+  try {
+    // Sorting
+    const queryObj = { ...req.query };
+
+    let query = Book.find(JSON.parse(queryStr));
+    let queryStr = JSON.stringify(queryObj);
+
+    if (req.query.sort) {
+      const sortBy = req.query.sort.split(",").join(" ");
+      query = query.sort(sortBy);
+    } else {
+      query = query.sort("createdAT");
+    }
+
+    const books = await query;
+
+    // SEND RESPONSE
+    res.status(200).json({
+      status: "success",
+      results: books.length,
+      data: {
+        books,
+      },
+    });
+  } catch (err) {
+    res.status(404).json({
+      status: "fail",
+      message: err.message,
+    });
+  }
+};
+
+exports.getBooks = async (req, res) => {
+  try {
+    const book = await Book.findById(req.params.id);
+
+    res.status(200).json({
+      status: "success",
+      data: {
+        book,
+      },
+    });
+  } catch (err) {
+    res.status(400).json({
+      status: "fail",
+      message: err.message,
     });
   }
 };
