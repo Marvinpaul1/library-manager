@@ -16,6 +16,7 @@ const bookSchema = new mongoose.Schema(
       {
         type: mongoose.Schema.Types.objectId,
         ref: "Author",
+        required: true,
       },
     ],
     status: {

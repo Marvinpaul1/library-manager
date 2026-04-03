@@ -1,5 +1,23 @@
 const Author = require("../models/authorModel");
 
+exports.getAllAuthor = async (req, res) => {
+  try {
+    const authors = await Author.find(req.body);
+
+    res.status(200).json({
+      status: "successful",
+      data: {
+        authors,
+      },
+    });
+  } catch (err) {
+    res.status(400).json({
+      status: "fail",
+      message: err.message,
+    });
+  }
+};
+
 exports.getAuthor = async (req, res) => {
   try {
     const author = await Author.findById(req.params.id);

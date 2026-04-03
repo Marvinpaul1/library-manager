@@ -3,7 +3,10 @@ const authorController = require("../controllers/authorController");
 
 const router = express.Router();
 
-router.route("/").post(authorController.createAuthor);
+router
+  .route("/")
+  .get(authorController.getAllAuthor)
+  .post(authorController.createAuthor);
 
 router
   .route("/:id")

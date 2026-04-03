@@ -1,16 +1,17 @@
 const Book = require("../models/bookModel");
+const Author = require("../models/authorModel");
+const Borrow = require("../models/borrowModel");
 
 exports.borrowBook = async (req, res) => {
   try {
-    const { studendId, attendantId, returnDate } = req.body;
+    const { bookId, studentId, borrowBy, issuedBy, returnDate } = req.body;
 
     // Validation
 
-    const bookId = req.param.id;
     const book = await Book.findById(bookId);
 
     if (!book) {
-      res.status(404).json({
+      return res.status(404).json({
         status: "fail",
         message: "book not found",
       });
@@ -22,17 +23,25 @@ exports.borrowBook = async (req, res) => {
       });
     }
 
-    book.status = "OUT";
-    book.borrowBy = "studentId";
-    book.returnDate = "returnDate";
+    const newBorrow = new Borrow({
+      bookId,
+      studentId,
+      returnDate,
+      issuedBy,
+      borrowedBy,
+      status: "OUT",
+    });
+
+    book.status = "Out";
 
     // Execute Query
-    await book.save();
+    await newBorrow.save();
 
     // Send Response
-    res.status(200).json({
+    res.status(201).json({
       status: "success",
-      message: "book borrowed successfully",
+      message: "Book borrowed successfully",
+      newBorrow,
     });
   } catch (err) {
     res.status(500).json({
@@ -103,7 +112,7 @@ exports.getAllBooks = async (req, res) => {
 
 exports.getBooks = async (req, res) => {
   try {
-    const book = await Book.findById(req.params.id);
+    const book = await Book.findById(req.params.id).populate("author");
 
     res.status(200).json({
       status: "success",
@@ -121,7 +130,22 @@ exports.getBooks = async (req, res) => {
 
 exports.createBook = async (req, res) => {
   try {
-    const newBook = await Book.create(req.body);
+    const { title, isbn, publishDate, author_id } = req.body;
+
+    const author = await Author.findById(author_id);
+    if (!author) {
+      return res.status(404).json({
+        message: "Author not found",
+      });
+    }
+
+    const newBook = newBook({
+      title,
+      genre,
+      author: author_id,
+    });
+
+    await newBook.save();
 
     res.status(201).json({
       status: "sucess",
