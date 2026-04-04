@@ -6,7 +6,10 @@ const authorSchema = new mongoose.Schema({
     required: true,
     trim: true,
   },
-  bio: String,
+  title: {
+    type: String,
+    required: true,
+  },
   createdAT: {
     type: Date,
     default: Date.now(),

@@ -4,7 +4,7 @@ const Borrow = require("../models/borrowModel");
 
 exports.borrowBook = async (req, res) => {
   try {
-    const { bookId, studentId, borrowBy, issuedBy, returnDate } = req.body;
+    const { bookId, studentId, borrowedBy, issuedBy, returnDate } = req.body;
 
     // Validation
 
@@ -82,8 +82,8 @@ exports.getAllBooks = async (req, res) => {
     // Sorting
     const queryObj = { ...req.query };
 
-    let query = Book.find(JSON.parse(queryStr));
     let queryStr = JSON.stringify(queryObj);
+    let query = Book.find(JSON.parse(queryStr));
 
     if (req.query.sort) {
       const sortBy = req.query.sort.split(",").join(" ");
@@ -130,19 +130,27 @@ exports.getBooks = async (req, res) => {
 
 exports.createBook = async (req, res) => {
   try {
-    const { title, isbn, publishDate, author_id } = req.body;
+    // const newBook = await Book.create(req.body);
+    const { title, isbn, publishDate, authorName, status } = req.body;
 
-    const author = await Author.findById(author_id);
+    // Find the Author in the DB using Name
+    const author = await Author.findOneAndUpdate(
+      { name: authorName },
+      { name: authorName },
+      { upsert: true, new: true },
+    );
+
     if (!author) {
       return res.status(404).json({
-        message: "Author not found",
+        message: "Author not found. Please Create the Author First",
       });
     }
 
-    const newBook = newBook({
+    const newBook = new Book({
       title,
-      genre,
-      author: author_id,
+      author: author._id,
+      isbn,
+      publishDate,
     });
 
     await newBook.save();
@@ -150,10 +158,11 @@ exports.createBook = async (req, res) => {
     res.status(201).json({
       status: "sucess",
       data: {
-        book: newBook,
+        newBook,
       },
     });
   } catch (err) {
+    console.log(err.message);
     res.status(400).json({
       status: "fail",
       message: err.message,

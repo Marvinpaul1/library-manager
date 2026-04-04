@@ -1,0 +1,72 @@
+[
+  {
+    "title": "The Great Gatsby",
+    "author": "F Scott Fitzgerald",
+    "isbn": "978-0743273565",
+    "publishDate": "1925-04-10",
+    "status": "IN"
+  },
+  {
+    "title": "1984",
+    "author": "George Orwell",
+    "isbn": "978-0451524935",
+    "publishDate": "1949-06-08",
+    "status": "IN"
+  },
+  {
+    "title": "To Kill a Mockingbird",
+    "author": "Happer Lee",
+    "isbn": "978-0061120084",
+    "publishDate": "1960-07-11",
+    "status": "IN"
+  },
+  {
+    "title": "The Hobbit",
+    "author": "J.J.R. Tolkien",
+    "isbn": "978-054728227",
+    "publishDate": "1937-09-21",
+    "status": "IN"
+  },
+  {
+    "title": "Brave New World",
+    "author": "Aldous Huxley",
+    "isbn": "978-0060850524",
+    "publishDate": "1932-01-01",
+    "status": "IN"
+  },
+  {
+    "title": "The Catcher in the Rye",
+    "author": "J.D. Salinger",
+    "isbn": "978-0316769488",
+    "publishDate": "1951-07-16",
+    "status": "IN"
+  },
+  {
+    "title": "Fahrenhiet 451",
+    "author": "Ray Bradbury",
+    "isbn": "978-1451673319",
+    "publishDate": "1953-10-19",
+    "status": "IN"
+  },
+  {
+    "title": "The Alchemist",
+    "author": "Paulo Coelho",
+    "isbn": "978-0062315007",
+    "publishDate": "1988-01-01",
+    "status": "IN"
+  },
+  {
+    "title": "Sapiens: A Brief History of Humankind",
+    "author": "Yuval Noah Harari",
+    "isbn": "978-0062316097",
+    "publishDate": "2011-09-04",
+    "status": "IN"
+  },
+  {
+    "title": "Educated",
+    "author": "Tara Westover",
+    "isbn": "978-0399590504",
+    "publishDate": "2018-02-20",
+    "status": "IN"
+  }
+]

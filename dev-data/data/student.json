@@ -1,0 +1,27 @@
+[
+  {
+    "name": "John Doe",
+    "email": "123@mail.com",
+    "studentId": "id-001"
+  },
+  {
+    "name": "sarah Doe",
+    "email": "223@mail.com",
+    "studentId": "id-002"
+  },
+  {
+    "name": "Elizabeth Tarrot",
+    "email": "tarrot@mail.com",
+    "studentId": "id-003"
+  },
+  {
+    "name": "Felix Stoneborn",
+    "email": "stone@mail.com",
+    "studentId": "id-004"
+  },
+  {
+    "name": "Geralt Ironhead",
+    "email": "irone@mail.com",
+    "studentId": "id-005"
+  }
+]

@@ -1,0 +1,42 @@
+[
+  {
+    "name": "F. Scott Fitzgerald",
+    "title": "The Great Gatsby"
+  },
+  {
+    "name": "Gorge Orwell",
+    "title": "1984"
+  },
+  {
+    "name": "Harper Lee",
+    "title": "To kill a Mockingbird"
+  },
+  {
+    "name": "J.R.R Tolkien",
+    "title": "The Hobbit"
+  },
+  {
+    "name": "Aldous Huxley",
+    "title": "Brave New World"
+  },
+  {
+    "name": "J.D Salinger",
+    "title": "The Catcher in the Rye"
+  },
+  {
+    "name": "Ray Bradbury",
+    "title": "Farhrenheit 451"
+  },
+  {
+    "name": "Paulo Coelho",
+    "title": "The Alchemist"
+  },
+  {
+    "name": "Yuval Noah Harari",
+    "title": "Sapiens: A Brief History of Humanind"
+  },
+  {
+    "name": "Tara Westover",
+    "title": "Educated"
+  }
+]
