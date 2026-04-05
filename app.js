@@ -3,7 +3,7 @@ const morgan = require("morgan");
 
 const bookRouter = require("./routes/bookRoutes");
 const authorRouter = require("./routes/authorRoutes");
-const borrowRouter = require("./routes/bookRoutes");
+const borrowRouter = require("./routes/borrowRoute");
 const studentRouter = require("./routes/studentRoute");
 const attendantRouter = require("./routes/attendantRoute");
 
@@ -18,7 +18,7 @@ app.use(express.json());
 // Routes
 app.use("/api/v1/books", bookRouter);
 app.use("/api/v1/author", authorRouter);
-app.use("/api/v1/borrowbook", borrowRouter);
+app.use("/api/v1/borrows", borrowRouter);
 app.use("/api/v1/student", studentRouter);
 app.use("/api/v1/attendant", attendantRouter);
 

@@ -2,57 +2,9 @@ const Book = require("../models/bookModel");
 const Author = require("../models/authorModel");
 const Borrow = require("../models/borrowModel");
 
-exports.borrowBook = async (req, res) => {
-  try {
-    const { bookId, studentId, borrowedBy, issuedBy, returnDate } = req.body;
-
-    // Validation
-
-    const book = await Book.findById(bookId);
-
-    if (!book) {
-      return res.status(404).json({
-        status: "fail",
-        message: "book not found",
-      });
-    }
-
-    if (book.status === "OUT") {
-      res.status(404).json({
-        message: "book is already out",
-      });
-    }
-
-    const newBorrow = new Borrow({
-      bookId,
-      studentId,
-      returnDate,
-      issuedBy,
-      borrowedBy,
-      status: "OUT",
-    });
-
-    book.status = "Out";
-
-    // Execute Query
-    await newBorrow.save();
-
-    // Send Response
-    res.status(201).json({
-      status: "success",
-      message: "Book borrowed successfully",
-      newBorrow,
-    });
-  } catch (err) {
-    res.status(500).json({
-      message: err.message,
-    });
-  }
-};
-
 exports.returnBook = async (req, res) => {
   try {
-    const studendId = req.body;
+    // const studendId = req.body;
 
     const bookId = req.param.id;
     const book = await Book.findById(bookId);
@@ -89,7 +41,7 @@ exports.getAllBooks = async (req, res) => {
       const sortBy = req.query.sort.split(",").join(" ");
       query = query.sort(sortBy);
     } else {
-      query = query.sort("createdAT");
+      query = query.sort("-createdAT");
     }
 
     const books = await query;

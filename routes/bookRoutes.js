@@ -10,7 +10,6 @@ router
 
 router
   .route("/:id")
-  .post(bookController.borrowBook)
   .patch(bookController.returnBook)
   .get(bookController.getBooks)
   .patch(bookController.updateBook)

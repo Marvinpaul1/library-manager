@@ -6,17 +6,14 @@ const borrowSchema = new mongoose.Schema({
     ref: "Book",
     required: true,
   },
-  studentId: {
+  borrowedBy: {
     type: mongoose.Schema.Types.ObjectId,
     ref: "Student",
     required: true,
   },
-  borrowedBy: {
-    type: String,
-    require: true,
-  },
   issuedBy: {
-    type: String,
+    type: mongoose.Schema.Types.ObjectId,
+    ref: "Attendant",
     required: true,
   },
   borrowDate: {
@@ -30,6 +27,8 @@ const borrowSchema = new mongoose.Schema({
 
   status: {
     type: String,
+    required: true,
+    enum: ["IN", "OUT"],
     default: "OUT",
   },
 });

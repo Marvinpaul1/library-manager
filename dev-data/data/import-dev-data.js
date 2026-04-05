@@ -20,13 +20,68 @@ app.listen(port, () => {
 });
 
 // Read the JSON file
-const books = JSON.parse(fs.readFileSync(`${__dirname}/book.json`, "utf-8"));
+// const books = JSON.parse(fs.readFileSync(`${__dirname}/book.json`, "utf-8"));
 const author = JSON.parse(fs.readFileSync(`${__dirname}/author.json`, "utf-8"));
+const student = JSON.parse(
+  fs.readFileSync(`${__dirname}/student.json`, "utf-8"),
+);
+const attendant = JSON.parse(
+  fs.readFileSync(`${__dirname}/attendant.json`, "utf-8"),
+);
 
 // Import Data in DB
-const importData = async () => {
+const importBook = async () => {
+  try {
+    const books = JSON.parse(
+      fs.readFileSync(`${__dirname}/book.json`, "utf-8"),
+    );
+    const bookId = await Promise.all(
+      books.map(async (bookData) => {
+        const author = await Author.findOne({ name: bookData.authorName });
+
+        if (!author) {
+          console.log(`Author not Found: ${bookData.authorName}`);
+          return null;
+        }
+
+        return {
+          ...bookData,
+          author: author ? author._id : null,
+        };
+      }),
+    );
+
+    await Book.create(bookId);
+    console.log("Data Successfully Loaded");
+  } catch (err) {
+    console.log(err);
+  }
+  process.exit();
+};
+
+const importAuthor = async () => {
   try {
     await Author.create(author);
+    console.log("Data Successfully Loaded");
+  } catch (err) {
+    console.log(err);
+  }
+  process.exit();
+};
+
+const importStudent = async () => {
+  try {
+    await Student.create(student);
+    console.log("Data Successfully Loaded");
+  } catch (err) {
+    console.log(err);
+  }
+  process.exit();
+};
+
+const importAttendant = async () => {
+  try {
+    await Attendant.create(attendant);
     console.log("Data Successfully Loaded");
   } catch (err) {
     console.log(err);
@@ -46,7 +101,7 @@ const deleteData = async () => {
 };
 
 if (process.argv[2] === "--import") {
-  importData();
+  importBook();
 } else if (process.argv[2] === "--delete") {
   deleteData();
 }
