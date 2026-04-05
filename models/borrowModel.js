@@ -28,11 +28,23 @@ const borrowSchema = new mongoose.Schema({
   status: {
     type: String,
     required: true,
-    enum: ["IN", "OUT"],
+    enum: ["IN", "OUT", "Returned"],
     default: "OUT",
+  },
+  active: {
+    type: Boolean,
+    default: true,
+    select: false,
   },
 });
 
+borrowSchema.set("toJSON", { virtuals: true });
+borrowSchema.set("toObject", { virtuals: true });
+
+borrowSchema.virtual("Book past return date").get(function () {
+  if (!this.returnDate || this.status === "Returned") return false;
+  return Date.now() > this.returnDate;
+});
 const Borrow = mongoose.model("Borrow", borrowSchema);
 
 module.exports = Borrow;

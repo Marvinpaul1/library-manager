@@ -3,8 +3,10 @@ const borrowController = require("../controllers/borrowController");
 
 const router = express.Router();
 
-router.post("/borrow", borrowController.borrowBook);
+router
+  .route("/")
+  .post(borrowController.borrowBook)
+  .get(borrowController.getAllBorrowedBooks);
 
-router.route("/:id").delete(borrowController.deleteBorrow);
-
+router.patch("/returnBook/:id", borrowController.returnBook);
 module.exports = router;

@@ -1,33 +1,5 @@
 const Book = require("../models/bookModel");
 const Author = require("../models/authorModel");
-const Borrow = require("../models/borrowModel");
-
-exports.returnBook = async (req, res) => {
-  try {
-    // const studendId = req.body;
-
-    const bookId = req.param.id;
-    const book = await Book.findById(bookId);
-
-    if (book.status === "IN") {
-      res.status(400).json({
-        message: "book has already been returned",
-      });
-    }
-
-    book.status = "IN";
-    book.borrowBy = "";
-    book.issuedBy = "";
-    book.returnDate = "";
-
-    await book.save();
-  } catch (err) {
-    res.status(500).json({
-      status: "fail",
-      message: "err.message",
-    });
-  }
-};
 
 exports.getAllBooks = async (req, res) => {
   try {

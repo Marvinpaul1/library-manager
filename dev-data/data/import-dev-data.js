@@ -101,7 +101,7 @@ const deleteData = async () => {
 };
 
 if (process.argv[2] === "--import") {
-  importBook();
+  importAuthor();
 } else if (process.argv[2] === "--delete") {
   deleteData();
 }

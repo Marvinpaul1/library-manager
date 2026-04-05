@@ -10,7 +10,6 @@ router
 
 router
   .route("/:id")
-  .patch(bookController.returnBook)
   .get(bookController.getBooks)
   .patch(bookController.updateBook)
   .delete(bookController.deleteBook);
